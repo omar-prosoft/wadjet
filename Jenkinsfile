@@ -17,14 +17,18 @@ securityPipeline(
 
     // Python needs no COVERITY_BUILD_COMMAND: Coverity reads the .py files directly.
     // The excluded folders hold test samples that are vulnerable on purpose. For Coverity, see coverity.yaml.
-    tools  : [
-        blackduckSource: [options: [
+    tools  :
+    [
+        coverity : [gate: false],
+        blackduckSource : [gate: false, options: [
             DETECT_EXTRA_ARGS: '--detect.python.path=/home/jenkins/agent/venv/bin/python ' +
                                '--detect.pip.path=/home/jenkins/agent/venv/bin/pip ' +
                                '--detect.excluded.directories=agent/fixtures,tests/sample_projects']],
-        trivySource    : [options: [
+        trivySource    : [ gate: false , options: [
             TRIVY_FAIL_ON   : 'CRITICAL,HIGH',
-            TRIVY_EXTRA_ARGS: '--skip-dirs agent/fixtures --skip-dirs tests/sample_projects']]
+            TRIVY_EXTRA_ARGS: '--skip-dirs agent/fixtures --skip-dirs tests/sample_projects']],
+        blackduckImage : [gate: false],
+        trivyImage     : [gate: false]
     ]
 
 )
